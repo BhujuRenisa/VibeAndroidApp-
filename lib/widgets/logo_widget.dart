@@ -1,0 +1,29 @@
+
+import 'package:flutter/material.dart';
+
+class LogoWidget extends StatelessWidget {
+  final double iconSize; 
+  
+  
+
+  const LogoWidget({
+    super.key, 
+    this.iconSize = 75, 
+    
+    });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      
+      children: [
+        Image.asset(
+          'assets/images/vibe_app.png', 
+          height: iconSize,
+          fit: BoxFit.contain, 
+        ), 
+      ],
+    );
+  }
+}

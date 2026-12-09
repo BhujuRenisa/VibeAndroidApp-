@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:vibe/core/app_colors_core.dart';
 import 'package:vibe/views/login_view_page.dart';
+import 'package:vibe/widgets/logo_widget.dart';
 import 'package:vibe/widgets/textfield_widget.dart';
 
 class SignupPage extends StatelessWidget {
@@ -16,16 +17,14 @@ class SignupPage extends StatelessWidget {
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.all(25),
+          child: SingleChildScrollView(
           child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             //Logo 
-            Icon(
-              Icons.local_florist, 
-              size: 65, 
-              color: AppColorsCore.accent, 
-            ), 
-            _gap, 
+            LogoWidget(
+              iconSize: 280,
+            ),
 
             Text('Create an Acount', 
             style: TextStyle(
@@ -117,11 +116,12 @@ class SignupPage extends StatelessWidget {
                   ),
                 ),
               ],
-            ),
+            ),            
           ],
         ),
       ), 
      ),
+    ),
     );
   }
 }

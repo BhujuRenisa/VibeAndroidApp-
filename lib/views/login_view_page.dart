@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:vibe/core/app_colors_core.dart';
 import 'package:vibe/views/dashboard_page.dart';
 import 'package:vibe/views/signup_page.dart';
+import 'package:vibe/widgets/logo_widget.dart';
 import 'package:vibe/widgets/textfield_widget.dart';
 
 class LoginViewPage extends StatelessWidget {
@@ -15,24 +16,15 @@ class LoginViewPage extends StatelessWidget {
 
       body: SafeArea(
         child: Padding(padding: const EdgeInsets.all(25),
-
+          child: SingleChildScrollView(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
 
-              Icon(
-                Icons.local_florist, 
-                size: 75, 
-                color: AppColorsCore.accent,
+              LogoWidget(
+                iconSize: 260,
               ),
-              Text('Vibe', 
-              style: TextStyle(
-                fontSize: 40, 
-                fontWeight: FontWeight.bold,
-                color:AppColorsCore.textDark, 
-              ), 
-              ),
-              SizedBox(height: 40), 
+              SizedBox(height: 11), 
 
               //Email fiekld
               TextfieldWidget(
@@ -134,6 +126,7 @@ class LoginViewPage extends StatelessWidget {
           ),
         ),
       ),
+    ),
     );
   }
 }
