@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:vibe/core/app_colors_core.dart';
 import 'package:vibe/views/login_view_page.dart';
+import 'package:vibe/views/onboarding_view.dart';
 import 'package:vibe/widgets/logo_widget.dart';
 
 class SplashView extends StatefulWidget {
@@ -19,7 +20,7 @@ class _SplashViewState extends State<SplashView> {
       if (!mounted) return; 
 
       Navigator.pushReplacement(context, 
-      MaterialPageRoute(builder: (context) => LoginViewPage(), 
+      MaterialPageRoute(builder: (context) => OnboardingView(), 
       ), 
       ); 
     } ); 

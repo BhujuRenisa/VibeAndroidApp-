@@ -1,7 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:vibe/core/app_colors_core.dart';
-import 'package:vibe/views/dashboard_page.dart';
+import 'package:vibe/views/dashboard_view.dart';
 import 'package:vibe/views/signup_page.dart';
 import 'package:vibe/widgets/logo_widget.dart';
 import 'package:vibe/widgets/textfield_widget.dart';
@@ -70,7 +70,7 @@ class LoginViewPage extends StatelessWidget {
                     Navigator.pushReplacement(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => const DashboardPage(),
+                        builder: (context) => const DashboardView(),
                       ),
                     );
 
