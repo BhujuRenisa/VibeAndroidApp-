@@ -39,7 +39,7 @@ class LoginViewPage extends StatelessWidget {
               TextfieldWidget(
                 hintText: 'Password',
                prefixIcon: Icons.lock_outline, 
-               isPassword: true,
+               isPassword: true,  //hides tyhe entered char
                ), 
                
               //Forget PAssword 

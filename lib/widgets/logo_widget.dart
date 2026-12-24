@@ -8,7 +8,7 @@ class LogoWidget extends StatelessWidget {
 
   const LogoWidget({
     super.key, 
-    this.iconSize = 75, 
+    this.iconSize = 60, 
     
     });
 
