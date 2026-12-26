@@ -9,14 +9,28 @@ class MatchesView extends StatelessWidget {
     return SizedBox.expand(
       child: Container(
         color: AppColorsCore.background,
-        child: const Center(
-          child: Text('Match Page', 
-          style: TextStyle(
-            fontSize: 24, 
-            fontWeight: FontWeight.bold, 
-            color: AppColorsCore.textDark, 
-          ),)
-        ),
+        child: ListView(
+          padding: EdgeInsets.all(16),
+          children: [
+            Text("Your Matches", 
+            style: TextStyle(
+              fontSize: 23, 
+              fontWeight: FontWeight.bold,
+              color: AppColorsCore.textDark, 
+            ),
+          ),
+          SizedBox(height: 6), 
+
+          Text("People who share a vibe with you!!", 
+            style: TextStyle(
+              fontSize: 15, 
+              color: AppColorsCore.textGrey, 
+            ),
+          ),
+          SizedBox(height: 6), 
+
+          ]
+        )
       ),
     ); 
   }
