@@ -9,15 +9,157 @@ class DiscoverView extends StatelessWidget {
     return SizedBox.expand(
       child: Container(
         color: AppColorsCore.background,
-        child: const Center(
-          child: Text('Discover Page', 
-          style: TextStyle(
-            fontSize: 24, 
-            fontWeight: FontWeight.bold, 
-            color: AppColorsCore.textDark, 
-          ),)
+        child: ListView(
+          padding: EdgeInsets.all(16),
+          children: [
+            // Text('Find your Vibe', 
+            // style: TextStyle(
+            //   fontSize: 23, 
+            //   fontWeight: FontWeight.bold, 
+            //   color: AppColorsCore.textDark,
+            // ),
+            // ), 
+            SizedBox(height: 6), 
+
+            Text('Find your Vibe', 
+            style: TextStyle(
+              fontSize: 23, 
+              fontWeight: FontWeight.bold, 
+              color: AppColorsCore.textDark,
+            ),
+            ), 
+            SizedBox(height: 6), 
+
+            Text('Discover people who share your interests.', 
+            style: TextStyle(
+              fontSize: 14, 
+              fontWeight: FontWeight.bold, 
+              color: AppColorsCore.textGrey,
+            ),
+            ), 
+            SizedBox(height: 20), 
+
+            Text('Recommended for you', 
+            style: TextStyle(
+              fontSize: 18, 
+              fontWeight: FontWeight.bold, 
+              color: AppColorsCore.textDark,
+            ),
+            ), 
+            SizedBox(height: 12), 
+            _userCard(
+              'Sarah, 22',
+              '85% Match',
+              'Music lover , Coffee enthusiast',
+              'Music, Movies, Travelling',
+              'S',
+            ),
+            SizedBox(height: 14),
+
+            _userCard(
+              'Alex, 23',
+              '92% Match',
+              'Adventure seeker , Photography',
+              'Photography, Travel, Music',
+              'A',
+            ),
+            SizedBox(height: 14),
+
+            _userCard(
+              'Emma, 21',
+              '78% Match',
+              'Artist , Loves meeting new people',
+              'Art, Movies, Reading',
+              'E',
+            ), 
+          ],
+      
         ),
       ),
     ); 
+  }
+  Widget _userCard(
+    String name, 
+    String match, 
+    String bio, 
+    String interests, 
+    String initial, 
+  ){
+    return Container(
+      padding: EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColorsCore.field, 
+        borderRadius: BorderRadius.circular(18), 
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const SizedBox(width: 14),
+
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    name,
+                    style: const TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.bold,
+                      color: AppColorsCore.textDark,
+                    ),
+                  ),
+
+                  const SizedBox(height: 4),
+
+                  Text(
+                    match,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      color: AppColorsCore.accent,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 12),
+
+          Text(
+            bio,
+            style: const TextStyle(
+              fontSize: 14,
+              color: AppColorsCore.textDark,
+            ),
+          ),
+
+          const SizedBox(height: 8),
+
+          Text(
+            'Interests: $interests',
+            style: const TextStyle(
+              fontSize: 13,
+              color: AppColorsCore.textGrey,
+            ),
+          ),
+
+          const SizedBox(height: 12),
+
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
+              onPressed: () {},
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColorsCore.button,
+                foregroundColor: AppColorsCore.textDark,
+              ),
+              child: const Text('View Profile'),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
