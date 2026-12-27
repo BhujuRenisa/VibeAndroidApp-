@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vibe/core/app_colors_core.dart';
 import 'package:vibe/views/bottom_view_screens/chat_view.dart';
 import 'package:vibe/views/bottom_view_screens/discover_view.dart';

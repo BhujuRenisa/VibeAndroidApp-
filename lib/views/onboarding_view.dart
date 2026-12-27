@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vibe/core/app_colors_core.dart';
 import 'package:vibe/views/login_view_page.dart';
 import 'package:vibe/widgets/page_indicator.dart';

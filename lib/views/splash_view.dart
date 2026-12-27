@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vibe/core/app_colors_core.dart';
-import 'package:vibe/views/login_view_page.dart';
 import 'package:vibe/views/onboarding_view.dart';
 import 'package:vibe/widgets/logo_widget.dart';
 
@@ -25,6 +24,7 @@ class _SplashViewState extends State<SplashView> {
       ); 
     } ); 
   }
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColorsCore.background,
