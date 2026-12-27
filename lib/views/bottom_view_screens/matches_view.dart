@@ -23,19 +23,13 @@ class MatchesView extends StatelessWidget {
 
           Text("People who share a vibe with you!!", 
             style: TextStyle(
-              fontSize: 15, 
+              fontSize: 18, 
               color: AppColorsCore.textGrey, 
             ),
           ),
           SizedBox(height: 6), 
 
-          Text(
-            'People who share a vibe with you!', 
-            style: TextStyle(
-              fontSize: 14, 
-              color: AppColorsCore.textGrey, 
-            ),
-          ), 
+          
 
           SizedBox(height: 20), 
 
@@ -81,7 +75,7 @@ Widget _matchCard(
               Text(
                 percentage, 
                 style: TextStyle(
-                  color: AppColorsCore.accent, 
+                  color: const Color.fromARGB(255, 225, 126, 122), 
                   fontWeight: FontWeight.bold, 
                 ),
               ),
@@ -90,7 +84,7 @@ Widget _matchCard(
               Text(
                 interests, 
                 style: TextStyle(
-                  color: AppColorsCore.accent, 
+                  color: const Color.fromARGB(255, 225, 126, 122), 
                   fontWeight: FontWeight.bold, 
                 ),
               ),
@@ -99,7 +93,7 @@ Widget _matchCard(
         ),
         const Icon(
           Icons.favorite, 
-          color: AppColorsCore.accent,
+          color: const Color.fromARGB(255, 225, 126, 122), 
         ),
       ],
     ) ,
