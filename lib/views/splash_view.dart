@@ -36,7 +36,7 @@ class _SplashViewState extends State<SplashView> {
           mainAxisSize: MainAxisSize.min,
           children: [
             LogoWidget(iconSize: 510),
-            SizedBox(height: 52),
+            // SizedBox(height: 52),
 
             //   Text('Vibe',
             //   style: TextStyle(

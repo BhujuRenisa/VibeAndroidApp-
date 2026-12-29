@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:vibe/core/app_colors_core.dart';
-import 'package:vibe/views/login_view_page.dart';
+import 'package:vibe/views/create_profile_view.dart';
 import 'package:vibe/widgets/textfield_widget.dart';
 
 class SignupPage extends StatefulWidget {
@@ -26,7 +26,7 @@ class _SignupPageState extends State<SignupPage> {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (context) => const LoginViewPage(),
+          builder: (context) => const CreateProfileView(),
         ),
       );
     }

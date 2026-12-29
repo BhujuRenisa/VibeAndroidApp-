@@ -52,11 +52,9 @@ class _LoginViewPageState extends State<LoginViewPage> {
 
               child: Column(
                 children: [
-                  const SizedBox(height: 20),
+                  // const SizedBox(height: 20),
 
-                  const LogoWidget(iconSize: 190),
-
-                  const SizedBox(height: 20),
+                  const LogoWidget(iconSize: 210),
 
                   const Text(
                     'Welcome Back!',

@@ -15,8 +15,8 @@ class _OnboardingView extends State<OnboardingView> {
 
   int currentPage = 0;
 
-final pages = [
-        {
+  final pages = [
+    {
       'image': 'assets/images/vibe_discover.png',
       'title': 'Discover New People',
       'description': 'Meet new people and make meaningful connections.',
@@ -24,7 +24,7 @@ final pages = [
     {
       'image': 'assets/images/interest.png',
       'title': 'Share Your Interests',
-      'description': 'Connect with people who enjoy the same things as you',
+      'description': 'Discover people thorugh the things you love',
     },
     {
       'image': 'assets/images/find_vibe.png',
@@ -45,7 +45,7 @@ final pages = [
       backgroundColor: AppColorsCore.background,
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(25),
+          padding: const EdgeInsets.fromLTRB(25, 25, 25, 180),
           child: Column(
             children: [
               // Skip
@@ -86,11 +86,10 @@ final pages = [
                       children: [
                         Image.asset(
                           pages[index]['image'] as String,
-                          height: 220,
+                          height: 240,
                           fit: BoxFit.contain,
                           color: const Color.fromARGB(255, 141, 94, 92),
                         ),
-                        const SizedBox(height: 40),
                         Text(
                           pages[index]['title'] as String,
                           style: const TextStyle(
