@@ -7,102 +7,148 @@ class ChatView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox.expand(
-      child: ColoredBox(
+      child: Material(
         color: AppColorsCore.background,
-        child: ListView(
-          padding: const EdgeInsets.all(16),
+
+        child: Column(
           children: [
-            const Text(
-              'Messages',
-              style: TextStyle(
-                fontSize: 23,
-                fontWeight: FontWeight.bold,
-                color: AppColorsCore.textDark,
+            // Chat Header
+            const ListTile(
+              leading: CircleAvatar(
+                backgroundColor: AppColorsCore.button,
+                child: Icon(
+                  Icons.person,
+                  color: AppColorsCore.textDark,
+                ),
+              ),
+
+              title: Text(
+                'Sarah',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: AppColorsCore.textDark,
+                ),
+              ),
+
+              subtitle: Text(
+                '86% Vibe Match',
+                style: TextStyle(
+                  color: AppColorsCore.textGrey,
+                ),
               ),
             ),
 
-            const SizedBox(height: 6),
-            const Text(
-              'Connect and start a conversation.',
-              style: TextStyle(
-                fontSize: 14,
-                color: AppColorsCore.textGrey,
+            const Divider(
+              height: 1,
+              color: AppColorsCore.textGrey,
+            ),
+
+            // Chat Messages
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.all(16),
+
+                children: [
+                  _message(
+                    'Hi! I saw you like photography too.',
+                    false,
+                  ),
+
+                  _message(
+                    'Yes! Mostly street photos. You?',
+                    true,
+                  ),
+
+                  _message(
+                    'Same. Coffee and a photo walk sometime?',
+                    false,
+                  ),
+
+                  _message(
+                    'Sounds fun!',
+                    true,
+                  ),
+                ],
               ),
             ),
 
-            const SizedBox(height: 20),
+            // Message Input
+            Padding(
+              padding: const EdgeInsets.all(12),
 
-            _chatTile('Sharh', 'hey how are you', '10:30', 's'),
-            _chatTile('Alex', 'that sound great', 'Testerday', 'A'),
-            _chatTile('Lily', 'nice to meet you', 'Monday', 'e'),
+              child: Row(
+                children: [
+                  // Text Field
+                  Expanded(
+                    child: TextField(
+                      decoration: InputDecoration(
+                        hintText: 'Type a message...',
+
+                        hintStyle: const TextStyle(
+                          color: AppColorsCore.textGrey,
+                        ),
+
+                        filled: true,
+                        fillColor: AppColorsCore.field,
+
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 12,
+                        ),
+
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(24),
+                          borderSide: BorderSide.none,
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(width: 8),
+
+                  // Send Icon
+                  const CircleAvatar(
+                    backgroundColor: AppColorsCore.button,
+                    child: Icon(
+                      Icons.send,
+                      color: AppColorsCore.textDark,
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
       ),
     );
   }
 
-  Widget _chatTile(
-    String name,
-    String message,
-    String time,
-    String initial,
-  ) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: AppColorsCore.field,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Row(
-        children: [
-          CircleAvatar(
-            radius: 26,
-            backgroundColor: AppColorsCore.button,
-            child: Text(
-              initial,
-              style: const TextStyle(
-                fontSize: 21,
-                fontWeight: FontWeight.bold,
-                color: AppColorsCore.textDark,
-              ),
-            ),
-          ),
+  // Message Bubble Widget
+  Widget _message(String text, bool isMe) {
+    return Align(
+      alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
 
-          const SizedBox(width: 14),
+      child: Container(
+        constraints: const BoxConstraints(
+          maxWidth: 260,
+        ),
 
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  name,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: AppColorsCore.textDark,
-                  ),
-                ),
-                const SizedBox(height: 5),
-                Text(
-                  message,
-                  style: const TextStyle(
-                    fontSize: 13,
-                    color: AppColorsCore.textGrey,
-                  ),
-                ),
-              ],
-            ),
-          ),
+        margin: const EdgeInsets.only(bottom: 10),
+        padding: const EdgeInsets.all(12),
 
-          Text(
-            time,
-            style: const TextStyle(
-              fontSize: 11,
-              color: AppColorsCore.textGrey,
-            ),
+        decoration: BoxDecoration(
+          color: isMe ? AppColorsCore.button : AppColorsCore.field,
+
+          borderRadius: BorderRadius.circular(16),
+        ),
+
+        child: Text(
+          text,
+          style: const TextStyle(
+            color: AppColorsCore.textDark,
           ),
-        ],
+        ),
       ),
     );
   }

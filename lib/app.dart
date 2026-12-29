@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:vibe/core/app_colors_core.dart';
-import 'package:vibe/views/splash_view.dart';
+import 'package:vibe/views/dashboard_view.dart';
 
 class VibeApp extends StatelessWidget {
   const VibeApp({super.key});
@@ -9,13 +9,13 @@ class VibeApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: "Vibe",
+      title: 'Vibe',
       theme: ThemeData(
-        scaffoldBackgroundColor: AppColorsCore.background, 
+        scaffoldBackgroundColor: AppColorsCore.background,
         primaryColor: AppColorsCore.button,
-        useMaterial3: true, 
+        useMaterial3: true,
       ),
-      home: const SplashView(),
+      home: const DashboardView(),
     );
   }
 }
