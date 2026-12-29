@@ -7,39 +7,40 @@ class ChatView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox.expand(
-      child: Container(
+      child: ColoredBox(
         color: AppColorsCore.background,
         child: ListView(
-          padding: EdgeInsets.all(16),
+          padding: const EdgeInsets.all(16),
           children: [
-            Text('Messages', 
-            style: TextStyle(
-              fontSize: 23, 
-              fontWeight: FontWeight.bold, 
-              color: AppColorsCore.textDark, 
-            ),
-            ),
-
-            SizedBox(height: 6), 
-            Text(
-              'Connect and start a conversation.', 
+            const Text(
+              'Messages',
               style: TextStyle(
-                fontSize: 14, 
-                color: AppColorsCore.textGrey, 
+                fontSize: 23,
+                fontWeight: FontWeight.bold,
+                color: AppColorsCore.textDark,
               ),
-            ), 
+            ),
 
-            SizedBox(height: 20), 
+            const SizedBox(height: 6),
+            const Text(
+              'Connect and start a conversation.',
+              style: TextStyle(
+                fontSize: 14,
+                color: AppColorsCore.textGrey,
+              ),
+            ),
 
-            _chatTile('Sharh', "hey how are you", '10:30', 's'), 
-            _chatTile("Alex", "that sound great", 'Testerday', "A"), 
-            _chatTile("Lily", "nice to meet you", "Monday", "e")
+            const SizedBox(height: 20),
 
+            _chatTile('Sharh', 'hey how are you', '10:30', 's'),
+            _chatTile('Alex', 'that sound great', 'Testerday', 'A'),
+            _chatTile('Lily', 'nice to meet you', 'Monday', 'e'),
           ],
-        )
+        ),
       ),
-    ); 
+    );
   }
+
   Widget _chatTile(
     String name,
     String message,

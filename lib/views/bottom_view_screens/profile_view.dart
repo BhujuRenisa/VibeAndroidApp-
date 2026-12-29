@@ -7,9 +7,9 @@ class ProfileView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox.expand(
-      child: Container(
+      child: ColoredBox(
         color: AppColorsCore.background,
-        child:ListView(
+        child: ListView(
           padding: const EdgeInsets.all(20),
           children: [
             const Center(

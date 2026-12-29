@@ -13,24 +13,23 @@ class DashboardView extends StatefulWidget {
 }
 
 class _DashboardViewState extends State<DashboardView> {
-
-  int _selectedIndex = 0; 
+  int _selectedIndex = 0;
   List<Widget> lstBottomScreen = [
-    const DiscoverView(), 
-    const MatchesView(), 
-    const ChatView(), 
-    const ProfileView()
-  ]; 
+    const DiscoverView(),
+    const MatchesView(),
+    const ChatView(),
+    const ProfileView(),
+  ];
 
   Widget _navIcon(String path, double size) {
-  return SizedBox(
-    height: 48,
-    width: 48,
-    child: Center(
-      child: ImageIcon(AssetImage(path), size: size),
-    ),
-  );
-}
+    return SizedBox(
+      height: 48,
+      width: 48,
+      child: Center(
+        child: ImageIcon(AssetImage(path), size: size),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -48,37 +47,37 @@ class _DashboardViewState extends State<DashboardView> {
       ),
       body: lstBottomScreen[_selectedIndex],
       bottomNavigationBar: BottomNavigationBar(
-  type: BottomNavigationBarType.fixed,
-  items: [
-    BottomNavigationBarItem(
-      icon: _navIcon('assets/images/discover.png', 40),
-      label: 'Discover',
-    ),
-    BottomNavigationBarItem(
-      icon: _navIcon('assets/images/matches.png', 48),
-      label: 'Match',
-    ),
-    BottomNavigationBarItem(
-      icon: _navIcon('assets/images/chat.png', 43),
-      label: 'Chat',
-    ),
-    BottomNavigationBarItem(
-      icon: _navIcon('assets/images/profile.png', 30),
-      label: 'Profile',
-    ),
-  ],
-  backgroundColor: const Color.fromARGB(255, 224, 210, 208),
-  selectedItemColor: const Color.fromARGB(255, 0, 0, 0),
-  unselectedItemColor: const Color.fromARGB(115, 0, 0, 0),
-  selectedFontSize: 12,
-  unselectedFontSize: 12,
-  currentIndex: _selectedIndex,
-  onTap: (index) {
-    setState(() {
-      _selectedIndex = index;
-    });
-  },
-),
-);
-}
+        type: BottomNavigationBarType.fixed,
+        items: [
+          BottomNavigationBarItem(
+            icon: _navIcon('assets/images/discover.png', 40),
+            label: 'Discover',
+          ),
+          BottomNavigationBarItem(
+            icon: _navIcon('assets/images/matches.png', 48),
+            label: 'Match',
+          ),
+          BottomNavigationBarItem(
+            icon: _navIcon('assets/images/chat.png', 43),
+            label: 'Chat',
+          ),
+          BottomNavigationBarItem(
+            icon: _navIcon('assets/images/profile.png', 30),
+            label: 'Profile',
+          ),
+        ],
+        backgroundColor: const Color.fromARGB(255, 224, 210, 208),
+        selectedItemColor: const Color.fromARGB(255, 0, 0, 0),
+        unselectedItemColor: const Color.fromARGB(115, 0, 0, 0),
+        selectedFontSize: 12,
+        unselectedFontSize: 12,
+        currentIndex: _selectedIndex,
+        onTap: (index) {
+          setState(() {
+            _selectedIndex = index;
+          });
+        },
+      ),
+    );
+  }
 }

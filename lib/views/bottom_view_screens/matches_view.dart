@@ -7,55 +7,54 @@ class MatchesView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox.expand(
-      child: Container(
+      child: ColoredBox(
         color: AppColorsCore.background,
         child: ListView(
-          padding: EdgeInsets.all(16),
+          padding: const EdgeInsets.all(16),
           children: [
-            Text("Your Matches", 
-            style: TextStyle(
-              fontSize: 23, 
-              fontWeight: FontWeight.bold,
-              color: AppColorsCore.textDark, 
+            const Text(
+              'Your Matches',
+              style: TextStyle(
+                fontSize: 23,
+                fontWeight: FontWeight.bold,
+                color: AppColorsCore.textDark,
+              ),
             ),
-          ),
-          SizedBox(height: 6), 
+            const SizedBox(height: 6),
 
-          Text("People who share a vibe with you!!", 
-            style: TextStyle(
-              fontSize: 18, 
-              color: AppColorsCore.textGrey, 
+            const Text(
+              'People who share a vibe with you!!',
+              style: TextStyle(
+                fontSize: 18,
+                color: AppColorsCore.textGrey,
+              ),
             ),
-          ),
-          SizedBox(height: 6), 
+            const SizedBox(height: 6),
 
-          
+            const SizedBox(height: 20),
 
-          SizedBox(height: 20), 
-
-           _matchCard('Sarah', '85% Match', 'Music, Movies', 'S'),
-           _matchCard('Alex', '92% Match', 'Travel, Photography', 'A'),
-           _matchCard('Emma', '78% Match', 'Art, Reading', 'E'),
-           
-          ]
-        )
+            _matchCard('Sarah', '85% Match', 'Music, Movies', 'S'),
+            _matchCard('Alex', '92% Match', 'Travel, Photography', 'A'),
+            _matchCard('Emma', '78% Match', 'Art, Reading', 'E'),
+          ],
+        ),
       ),
-    ); 
+    );
   }
 }
 
 Widget _matchCard(
-  String name, 
-  String percentage, 
-  String interests, 
-  String inital, 
-){
+  String name,
+  String percentage,
+  String interests,
+  String inital,
+) {
   return Container(
-    margin: EdgeInsets.only(bottom: 14), 
-    padding: EdgeInsets.all(16),
+    margin: const EdgeInsets.only(bottom: 14),
+    padding: const EdgeInsets.all(16),
     decoration: BoxDecoration(
-      color: AppColorsCore.field, 
-      borderRadius: BorderRadius.circular(16), 
+      color: AppColorsCore.field,
+      borderRadius: BorderRadius.circular(16),
     ),
     child: Row(
       children: [
@@ -64,38 +63,38 @@ Widget _matchCard(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                name, 
-                style: TextStyle(
-                  fontSize: 17, 
+                name,
+                style: const TextStyle(
+                  fontSize: 17,
                   fontWeight: FontWeight.bold,
                   color: AppColorsCore.textDark,
                 ),
               ),
-              SizedBox(height: 4), 
+              const SizedBox(height: 4),
               Text(
-                percentage, 
-                style: TextStyle(
-                  color: const Color.fromARGB(255, 225, 126, 122), 
-                  fontWeight: FontWeight.bold, 
+                percentage,
+                style: const TextStyle(
+                  color: Color.fromARGB(255, 225, 126, 122),
+                  fontWeight: FontWeight.bold,
                 ),
               ),
 
-              SizedBox(height: 4), 
+              const SizedBox(height: 4),
               Text(
-                interests, 
-                style: TextStyle(
-                  color: const Color.fromARGB(255, 225, 126, 122), 
-                  fontWeight: FontWeight.bold, 
+                interests,
+                style: const TextStyle(
+                  color: Color.fromARGB(255, 225, 126, 122),
+                  fontWeight: FontWeight.bold,
                 ),
               ),
             ],
           ),
         ),
         const Icon(
-          Icons.favorite, 
-          color: const Color.fromARGB(255, 225, 126, 122), 
+          Icons.favorite,
+          color: Color.fromARGB(255, 225, 126, 122),
         ),
       ],
-    ) ,
+    ),
   );
 }

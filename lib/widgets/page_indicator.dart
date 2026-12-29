@@ -1,16 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:vibe/core/app_colors_core.dart';
 
-
 class PageIndicator extends StatelessWidget {
-  final int currentPage; 
-  final int totalPages; 
-
   const PageIndicator({
-    super.key, 
-    required this.currentPage, 
-    required this.totalPages, 
-    });
+    super.key,
+    required this.currentPage,
+    required this.totalPages,
+  });
+
+  final int currentPage;
+  final int totalPages;
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +19,6 @@ class PageIndicator extends StatelessWidget {
       children: List.generate(
         totalPages,
         (index) {
-
           return Container(
             margin: const EdgeInsets.all(5),
 

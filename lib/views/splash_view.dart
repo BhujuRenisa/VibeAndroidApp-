@@ -12,47 +12,49 @@ class SplashView extends StatefulWidget {
 
 class _SplashViewState extends State<SplashView> {
   @override
+  void initState() {
+    super.initState();
+    Future.delayed(const Duration(seconds: 3), () {
+      if (!mounted) return;
 
-  void initState(){
-    super.initState(); 
-    Future.delayed(Duration(seconds: 3),(){
-      if (!mounted) return; 
-
-      Navigator.pushReplacement(context, 
-      MaterialPageRoute(builder: (context) => OnboardingView(), 
-      ), 
-      ); 
-    } ); 
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const OnboardingView(),
+        ),
+      );
+    });
   }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return const Scaffold(
       backgroundColor: AppColorsCore.background,
 
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            LogoWidget(iconSize :510), 
-            SizedBox(height:52), 
+            LogoWidget(iconSize: 510),
+            SizedBox(height: 52),
 
-          //   Text('Vibe', 
-          //   style: TextStyle(
-          //     fontSize: 40, 
-          //     fontWeight: FontWeight.bold, 
-          //     color: AppColorsCore.textDark,
-          //   ),
-          // ),
-          // SizedBox(height: 8), 
-          // Text('Real People. Better Connections. ', 
-          // style: TextStyle(
-          //   fontSize: 14, 
-          //   color: AppColorsCore.textGrey, 
-          // ), 
-          // ), 
+            //   Text('Vibe',
+            //   style: TextStyle(
+            //     fontSize: 40,
+            //     fontWeight: FontWeight.bold,
+            //     color: AppColorsCore.textDark,
+            //   ),
+            // ),
+            // SizedBox(height: 8),
+            // Text('Real People. Better Connections. ',
+            // style: TextStyle(
+            //   fontSize: 14,
+            //   color: AppColorsCore.textGrey,
+            // ),
+            // ),
           ],
-        )
-      )
+        ),
+      ),
     );
   }
 }
