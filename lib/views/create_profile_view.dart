@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:vibe/core/app_colors_core.dart';
+import 'package:vibe/theme/app_colors_core.dart';
+import 'package:vibe/theme/app_text_styles.dart';
 import 'package:vibe/views/dashboard_view.dart';
 import 'package:vibe/widgets/textfield_widget.dart';
 
@@ -17,7 +18,7 @@ class _CreateProfileViewState extends State<CreateProfileView> {
   final bioController = TextEditingController();
 
   final List<String> lookingForOptions = [
-    'Dating',
+    'Study Partner',
     'Friendship',
     'Casual Hangouts',
   ];
@@ -67,7 +68,10 @@ class _CreateProfileViewState extends State<CreateProfileView> {
       backgroundColor: AppColorsCore.background,
 
       appBar: AppBar(
-        title: const Text('Create Profile'),
+        title: const Text(
+          'Create Profile',
+          style: AppTextStyles.subHeading,
+        ),
         centerTitle: true,
         backgroundColor: AppColorsCore.background,
         foregroundColor: AppColorsCore.textDark,
@@ -84,11 +88,11 @@ class _CreateProfileViewState extends State<CreateProfileView> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Center(
+                // Introduction
+                Center(
                   child: Text(
                     'Let people get to know you!',
-                    style: TextStyle(
-                      fontSize: 16,
+                    style: AppTextStyles.body.copyWith(
                       color: AppColorsCore.textGrey,
                     ),
                   ),
@@ -126,9 +130,9 @@ class _CreateProfileViewState extends State<CreateProfileView> {
                           Icons.camera_alt_outlined,
                           color: AppColorsCore.accent,
                         ),
-                        label: const Text(
+                        label: Text(
                           'Add Profile Photo',
-                          style: TextStyle(
+                          style: AppTextStyles.description.copyWith(
                             color: AppColorsCore.accent,
                           ),
                         ),
@@ -142,11 +146,7 @@ class _CreateProfileViewState extends State<CreateProfileView> {
                 // Username
                 const Text(
                   'Username',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: AppColorsCore.textDark,
-                  ),
+                  style: AppTextStyles.title,
                 ),
 
                 const SizedBox(height: 10),
@@ -169,11 +169,7 @@ class _CreateProfileViewState extends State<CreateProfileView> {
                 // Bio
                 const Text(
                   'About Me',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: AppColorsCore.textDark,
-                  ),
+                  style: AppTextStyles.title,
                 ),
 
                 const SizedBox(height: 10),
@@ -182,11 +178,10 @@ class _CreateProfileViewState extends State<CreateProfileView> {
                   controller: bioController,
                   maxLines: 4,
                   maxLength: 150,
+                  style: AppTextStyles.body,
                   decoration: InputDecoration(
                     hintText: 'Tell people a little about yourself...',
-                    hintStyle: const TextStyle(
-                      color: AppColorsCore.textGrey,
-                    ),
+                    hintStyle: AppTextStyles.description,
                     filled: true,
                     fillColor: AppColorsCore.field,
                     border: OutlineInputBorder(
@@ -208,21 +203,14 @@ class _CreateProfileViewState extends State<CreateProfileView> {
                 // Looking For
                 const Text(
                   'What are you looking for?',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: AppColorsCore.textDark,
-                  ),
+                  style: AppTextStyles.title,
                 ),
 
                 const SizedBox(height: 5),
 
                 const Text(
                   'You can select more than one option.',
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: AppColorsCore.textGrey,
-                  ),
+                  style: AppTextStyles.description,
                 ),
 
                 const SizedBox(height: 12),
@@ -235,18 +223,19 @@ class _CreateProfileViewState extends State<CreateProfileView> {
                       color: AppColorsCore.field,
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: CheckboxListTile(
-                      title: Text(
-                        option,
-                        style: const TextStyle(
-                          color: AppColorsCore.textDark,
+                    child: Material(
+                      color: Colors.transparent,
+                      child: CheckboxListTile(
+                        title: Text(
+                          option,
+                          style: AppTextStyles.body,
                         ),
+                        value: selectedOptions.contains(option),
+                        activeColor: AppColorsCore.accent,
+                        onChanged: (value) {
+                          toggleOption(option, value ?? false);
+                        },
                       ),
-                      value: selectedOptions.contains(option),
-                      activeColor: AppColorsCore.accent,
-                      onChanged: (value) {
-                        toggleOption(option, value ?? false);
-                      },
                     ),
                   );
                 }),
@@ -267,7 +256,10 @@ class _CreateProfileViewState extends State<CreateProfileView> {
                         borderRadius: BorderRadius.circular(15),
                       ),
                     ),
-                    child: const Text('Continue'),
+                    child: const Text(
+                      'Continue',
+                      style: AppTextStyles.button,
+                    ),
                   ),
                 ),
               ],

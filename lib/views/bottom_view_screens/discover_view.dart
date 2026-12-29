@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:vibe/core/app_colors_core.dart';
+import 'package:vibe/theme/app_colors_core.dart';
+import 'package:vibe/theme/app_text_styles.dart';
 import 'package:vibe/widgets/profile_card_widget.dart';
 
 class DiscoverView extends StatelessWidget {
@@ -19,11 +20,7 @@ class DiscoverView extends StatelessWidget {
                 Expanded(
                   child: Text(
                     'Discover',
-                    style: TextStyle(
-                      fontSize: 23,
-                      fontWeight: FontWeight.bold,
-                      color: AppColorsCore.textDark,
-                    ),
+                    style: AppTextStyles.heading,
                   ),
                 ),
                 Icon(Icons.search),
@@ -39,18 +36,12 @@ class DiscoverView extends StatelessWidget {
             // Greeting
             const Text(
               'Good Morning, User',
-              style: TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.bold,
-                color: AppColorsCore.textDark,
-              ),
+              style: AppTextStyles.subHeading,
             ),
 
             const Text(
               'Find People who match your vibe',
-              style: TextStyle(
-                color: AppColorsCore.textGrey,
-              ),
+              style: AppTextStyles.description,
             ),
 
             const SizedBox(height: 12),
@@ -72,25 +63,27 @@ class DiscoverView extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: _box(),
-              child: const Row(
+              child: Row(
                 children: [
-                  Icon(
+                  const Icon(
                     Icons.vibration,
                     color: AppColorsCore.accent,
                   ),
-                  SizedBox(width: 10),
+                  const SizedBox(width: 10),
 
                   Expanded(
                     child: Text(
                       'Can’t decide? Shake your phone!\n'
                       'Get an instant surprise vibe match',
-                      style: TextStyle(fontSize: 12),
+                      style: AppTextStyles.description.copyWith(
+                        color: AppColorsCore.textDark,
+                      ),
                     ),
                   ),
 
                   Text(
                     'Shake',
-                    style: TextStyle(
+                    style: AppTextStyles.description.copyWith(
                       color: AppColorsCore.accent,
                       fontWeight: FontWeight.bold,
                     ),
@@ -167,7 +160,6 @@ class DiscoverView extends StatelessWidget {
                     color: AppColorsCore.textDark,
                   ),
                 ),
-
                 CircleAvatar(
                   backgroundColor: AppColorsCore.field,
                   child: Icon(
@@ -175,7 +167,6 @@ class DiscoverView extends StatelessWidget {
                     color: AppColorsCore.accent,
                   ),
                 ),
-
                 CircleAvatar(
                   backgroundColor: AppColorsCore.button,
                   child: Icon(
@@ -214,7 +205,9 @@ class DiscoverView extends StatelessWidget {
       ),
       child: Text(
         text,
-        style: const TextStyle(fontSize: 12),
+        style: AppTextStyles.description.copyWith(
+          color: AppColorsCore.textDark,
+        ),
       ),
     );
   }

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:vibe/core/app_colors_core.dart';
+import 'package:vibe/theme/app_colors_core.dart';
+import 'package:vibe/theme/app_text_styles.dart';
 
 class ProfileView extends StatelessWidget {
   const ProfileView({super.key});
@@ -9,10 +10,8 @@ class ProfileView extends StatelessWidget {
     return SizedBox.expand(
       child: ColoredBox(
         color: AppColorsCore.background,
-
         child: ListView(
           padding: const EdgeInsets.all(16),
-
           children: [
             const SizedBox(height: 16),
 
@@ -35,10 +34,7 @@ class ProfileView extends StatelessWidget {
             const Text(
               'User Name\nKathmandu, Bagmati\nBio',
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 14,
-                color: AppColorsCore.textDark,
-              ),
+              style: AppTextStyles.body,
             ),
 
             const SizedBox(height: 16),
@@ -109,22 +105,16 @@ class ProfileView extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
-
       decoration: BoxDecoration(
         color: AppColorsCore.field,
         borderRadius: BorderRadius.circular(16),
       ),
-
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
             title,
-            style: const TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-              color: AppColorsCore.textDark,
-            ),
+            style: AppTextStyles.title,
           ),
 
           const SizedBox(height: 10),
@@ -142,16 +132,13 @@ class ProfileView extends StatelessWidget {
         horizontal: 12,
         vertical: 7,
       ),
-
       decoration: BoxDecoration(
         color: AppColorsCore.button,
         borderRadius: BorderRadius.circular(20),
       ),
-
       child: Text(
         text,
-        style: const TextStyle(
-          fontSize: 12,
+        style: AppTextStyles.description.copyWith(
           color: AppColorsCore.textDark,
         ),
       ),
@@ -166,20 +153,16 @@ class ProfileView extends StatelessWidget {
         horizontal: 24,
         vertical: 14,
       ),
-
       decoration: BoxDecoration(
         color: AppColorsCore.field,
         borderRadius: BorderRadius.circular(24),
       ),
-
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
             title,
-            style: const TextStyle(
-              color: AppColorsCore.textDark,
-            ),
+            style: AppTextStyles.body,
           ),
 
           const Icon(

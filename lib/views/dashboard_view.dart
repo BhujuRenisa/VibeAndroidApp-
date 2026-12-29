@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:vibe/core/app_colors_core.dart';
+import 'package:vibe/theme/app_colors_core.dart';
+import 'package:vibe/theme/app_text_styles.dart';
 import 'package:vibe/views/bottom_view_screens/chat_view.dart';
 import 'package:vibe/views/bottom_view_screens/discover_view.dart';
 import 'package:vibe/views/bottom_view_screens/matches_view.dart';
@@ -14,7 +15,8 @@ class DashboardView extends StatefulWidget {
 
 class _DashboardViewState extends State<DashboardView> {
   int _selectedIndex = 0;
-  List<Widget> lstBottomScreen = [
+
+  final List<Widget> lstBottomScreen = [
     const DiscoverView(),
     const MatchesView(),
     const ChatView(),
@@ -39,13 +41,16 @@ class _DashboardViewState extends State<DashboardView> {
       appBar: AppBar(
         title: Text(
           ['Discover', 'Matches', 'Chat', 'Profile'][_selectedIndex],
+          style: AppTextStyles.subHeading,
         ),
         centerTitle: true,
         backgroundColor: AppColorsCore.background,
         foregroundColor: AppColorsCore.textDark,
         elevation: 0,
       ),
+
       body: lstBottomScreen[_selectedIndex],
+
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
         items: [
@@ -69,6 +74,10 @@ class _DashboardViewState extends State<DashboardView> {
         backgroundColor: const Color.fromARGB(255, 224, 210, 208),
         selectedItemColor: const Color.fromARGB(255, 0, 0, 0),
         unselectedItemColor: const Color.fromARGB(115, 0, 0, 0),
+        selectedLabelStyle: AppTextStyles.description.copyWith(
+          fontWeight: FontWeight.w600,
+        ),
+        unselectedLabelStyle: AppTextStyles.description,
         selectedFontSize: 12,
         unselectedFontSize: 12,
         currentIndex: _selectedIndex,

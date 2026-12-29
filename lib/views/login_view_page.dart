@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:vibe/core/app_colors_core.dart';
+import 'package:vibe/theme/app_colors_core.dart';
+import 'package:vibe/theme/app_text_styles.dart';
 import 'package:vibe/views/dashboard_view.dart';
 import 'package:vibe/views/signup_page.dart';
 import 'package:vibe/widgets/logo_widget.dart';
@@ -41,36 +42,26 @@ class _LoginViewPageState extends State<LoginViewPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColorsCore.background,
-
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(25),
-
           child: SingleChildScrollView(
             child: Form(
               key: _formKey,
-
               child: Column(
                 children: [
-                  // const SizedBox(height: 20),
-
                   const LogoWidget(iconSize: 210),
 
                   const Text(
                     'Welcome Back!',
-                    style: TextStyle(
-                      fontSize: 27,
-                      fontWeight: FontWeight.bold,
-                      color: AppColorsCore.textDark,
-                    ),
+                    style: AppTextStyles.heading,
                   ),
 
                   const SizedBox(height: 8),
 
-                  const Text(
+                  Text(
                     'Log in to continue finding your vibe.',
-                    style: TextStyle(
-                      fontSize: 15,
+                    style: AppTextStyles.body.copyWith(
                       color: AppColorsCore.textGrey,
                     ),
                   ),
@@ -81,10 +72,7 @@ class _LoginViewPageState extends State<LoginViewPage> {
                     alignment: Alignment.centerLeft,
                     child: Text(
                       'Email Address',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w500,
-                        color: AppColorsCore.textDark,
-                      ),
+                      style: AppTextStyles.title,
                     ),
                   ),
 
@@ -104,10 +92,7 @@ class _LoginViewPageState extends State<LoginViewPage> {
                     alignment: Alignment.centerLeft,
                     child: Text(
                       'Password',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w500,
-                        color: AppColorsCore.textDark,
-                      ),
+                      style: AppTextStyles.title,
                     ),
                   ),
 
@@ -127,9 +112,9 @@ class _LoginViewPageState extends State<LoginViewPage> {
                     alignment: Alignment.centerRight,
                     child: TextButton(
                       onPressed: () {},
-                      child: const Text(
+                      child: Text(
                         'Forgot Password?',
-                        style: TextStyle(
+                        style: AppTextStyles.description.copyWith(
                           color: AppColorsCore.accent,
                         ),
                       ),
@@ -141,10 +126,8 @@ class _LoginViewPageState extends State<LoginViewPage> {
                   SizedBox(
                     width: double.infinity,
                     height: 52,
-
                     child: ElevatedButton(
                       onPressed: login,
-
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColorsCore.button,
                         foregroundColor: AppColorsCore.textDark,
@@ -153,13 +136,9 @@ class _LoginViewPageState extends State<LoginViewPage> {
                           borderRadius: BorderRadius.circular(15),
                         ),
                       ),
-
                       child: const Text(
                         'Log In',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
+                        style: AppTextStyles.button,
                       ),
                     ),
                   ),
@@ -171,9 +150,7 @@ class _LoginViewPageState extends State<LoginViewPage> {
                     children: [
                       const Text(
                         "Don't have an account?",
-                        style: TextStyle(
-                          color: AppColorsCore.textGrey,
-                        ),
+                        style: AppTextStyles.description,
                       ),
 
                       TextButton(
@@ -185,10 +162,9 @@ class _LoginViewPageState extends State<LoginViewPage> {
                             ),
                           );
                         },
-
-                        child: const Text(
+                        child: Text(
                           'Register',
-                          style: TextStyle(
+                          style: AppTextStyles.description.copyWith(
                             color: AppColorsCore.accent,
                             fontWeight: FontWeight.bold,
                           ),

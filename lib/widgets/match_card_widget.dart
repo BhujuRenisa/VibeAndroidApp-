@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:vibe/core/app_colors_core.dart';
+import 'package:vibe/theme/app_colors_core.dart';
+import 'package:vibe/theme/app_text_styles.dart';
 
 class MatchCardWidget extends StatelessWidget {
   const MatchCardWidget({
@@ -47,11 +48,7 @@ class MatchCardWidget extends StatelessWidget {
               children: [
                 Text(
                   '$name, $age',
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: AppColorsCore.textDark,
-                  ),
+                  style: AppTextStyles.title,
                 ),
 
                 const SizedBox(height: 4),
@@ -63,19 +60,16 @@ class MatchCardWidget extends StatelessWidget {
                   children: interests.map((interest) {
                     return Text(
                       interest,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: AppColorsCore.textGrey,
-                      ),
+                      style: AppTextStyles.description,
                     );
                   }).toList(),
                 ),
 
                 const SizedBox(height: 8),
 
-                const Text(
+                Text(
                   'View Profile',
-                  style: TextStyle(
+                  style: AppTextStyles.description.copyWith(
                     color: AppColorsCore.accent,
                     fontWeight: FontWeight.w600,
                   ),
@@ -87,10 +81,8 @@ class MatchCardWidget extends StatelessWidget {
           // Match Percentage
           Text(
             '$matchPercentage%',
-            style: const TextStyle(
+            style: AppTextStyles.title.copyWith(
               color: AppColorsCore.accent,
-              fontWeight: FontWeight.bold,
-              fontSize: 15,
             ),
           ),
         ],

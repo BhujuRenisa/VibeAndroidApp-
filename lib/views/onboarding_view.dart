@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:vibe/core/app_colors_core.dart';
+import 'package:vibe/theme/app_colors_core.dart';
+import 'package:vibe/theme/app_text_styles.dart';
 import 'package:vibe/views/login_view_page.dart';
 import 'package:vibe/widgets/page_indicator.dart';
 
@@ -92,18 +93,13 @@ class _OnboardingView extends State<OnboardingView> {
                         ),
                         Text(
                           pages[index]['title'] as String,
-                          style: const TextStyle(
-                            fontSize: 25,
-                            fontWeight: FontWeight.bold,
-                            color: AppColorsCore.textDark,
-                          ),
+                          style: AppTextStyles.heading,
                         ),
                         const SizedBox(height: 15),
                         Text(
                           pages[index]['description'] as String,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            fontSize: 16,
+                          style: AppTextStyles.body.copyWith(
                             color: AppColorsCore.textGrey,
                           ),
                         ),

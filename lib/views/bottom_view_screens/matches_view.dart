@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:vibe/core/app_colors_core.dart';
+import 'package:vibe/theme/app_colors_core.dart';
+import 'package:vibe/theme/app_text_styles.dart';
 import 'package:vibe/widgets/match_card_widget.dart';
 
 class MatchesView extends StatelessWidget {
@@ -10,7 +11,6 @@ class MatchesView extends StatelessWidget {
     return SizedBox.expand(
       child: ColoredBox(
         color: AppColorsCore.background,
-
         child: ListView(
           padding: const EdgeInsets.all(16),
 
@@ -18,21 +18,7 @@ class MatchesView extends StatelessWidget {
             // Page Header
             Row(
               children: [
-                Icon(
-                  Icons.arrow_back,
-                  color: AppColorsCore.textDark,
-                ),
-
                 SizedBox(width: 10),
-
-                Text(
-                  'Matches',
-                  style: TextStyle(
-                    fontSize: 23,
-                    fontWeight: FontWeight.bold,
-                    color: AppColorsCore.textDark,
-                  ),
-                ),
               ],
             ),
 
@@ -41,14 +27,10 @@ class MatchesView extends StatelessWidget {
             // Section Heading
             Text(
               'YOUR CONNECTIONS',
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.bold,
-                color: AppColorsCore.textDark,
-              ),
+              style: AppTextStyles.title,
             ),
 
-            SizedBox(height: 12),
+            SizedBox(height: 25),
 
             // Match Card 1
             MatchCardWidget(

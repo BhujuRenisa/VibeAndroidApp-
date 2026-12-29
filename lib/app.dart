@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:vibe/core/app_colors_core.dart';
+import 'package:vibe/theme/app_theme.dart';
 import 'package:vibe/views/splash_view.dart';
 
 class VibeApp extends StatelessWidget {
@@ -10,11 +10,7 @@ class VibeApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Vibe',
-      theme: ThemeData(
-        scaffoldBackgroundColor: AppColorsCore.background,
-        primaryColor: AppColorsCore.button,
-        useMaterial3: true,
-      ),
+      theme: AppTheme.lightTheme,
       home: const SplashView(),
     );
   }

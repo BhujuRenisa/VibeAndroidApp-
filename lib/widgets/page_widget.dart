@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:vibe/core/app_colors_core.dart';
+import 'package:vibe/theme/app_colors_core.dart';
 
 class PageWidget extends StatelessWidget {
   const PageWidget({

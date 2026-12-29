@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:vibe/core/app_colors_core.dart';
+import 'package:vibe/theme/app_colors_core.dart';
+import 'package:vibe/theme/app_text_styles.dart';
 import 'package:vibe/views/create_profile_view.dart';
 import 'package:vibe/widgets/textfield_widget.dart';
 
@@ -56,7 +57,7 @@ class _SignupPageState extends State<SignupPage> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   // Logo
-                  const SizedBox(height: 16), // space above logo
+                  const SizedBox(height: 16),
 
                   Image.asset(
                     'assets/images/vibe_app.png',
@@ -67,11 +68,7 @@ class _SignupPageState extends State<SignupPage> {
 
                   const Text(
                     'Create an Account',
-                    style: TextStyle(
-                      fontSize: 25,
-                      fontWeight: FontWeight.bold,
-                      color: AppColorsCore.textDark,
-                    ),
+                    style: AppTextStyles.heading,
                   ),
 
                   const SizedBox(height: 30),
@@ -182,7 +179,10 @@ class _SignupPageState extends State<SignupPage> {
                           borderRadius: BorderRadius.circular(15),
                         ),
                       ),
-                      child: const Text('Register'),
+                      child: const Text(
+                        'Register',
+                        style: AppTextStyles.button,
+                      ),
                     ),
                   ),
 
@@ -192,15 +192,21 @@ class _SignupPageState extends State<SignupPage> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Text('Already have an account?'),
+                      Text(
+                        'Already have an account?',
+                        style: AppTextStyles.description.copyWith(
+                          color: AppColorsCore.textDark,
+                        ),
+                      ),
                       TextButton(
                         onPressed: () {
                           Navigator.pop(context);
                         },
-                        child: const Text(
+                        child: Text(
                           'Log In',
-                          style: TextStyle(
+                          style: AppTextStyles.description.copyWith(
                             color: AppColorsCore.accent,
+                            fontWeight: FontWeight.bold,
                           ),
                         ),
                       ),

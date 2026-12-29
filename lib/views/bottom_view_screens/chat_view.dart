@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:vibe/core/app_colors_core.dart';
+import 'package:vibe/theme/app_colors_core.dart';
+import 'package:vibe/theme/app_text_styles.dart';
 
 class ChatView extends StatelessWidget {
   const ChatView({super.key});
@@ -9,7 +10,6 @@ class ChatView extends StatelessWidget {
     return SizedBox.expand(
       child: Material(
         color: AppColorsCore.background,
-
         child: Column(
           children: [
             // Chat Header
@@ -24,18 +24,12 @@ class ChatView extends StatelessWidget {
 
               title: Text(
                 'Sarah',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: AppColorsCore.textDark,
-                ),
+                style: AppTextStyles.subHeading,
               ),
 
               subtitle: Text(
                 '86% Vibe Match',
-                style: TextStyle(
-                  color: AppColorsCore.textGrey,
-                ),
+                style: AppTextStyles.description,
               ),
             ),
 
@@ -48,7 +42,6 @@ class ChatView extends StatelessWidget {
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.all(16),
-
                 children: [
                   _message(
                     'Hi! I saw you like photography too.',
@@ -76,27 +69,21 @@ class ChatView extends StatelessWidget {
             // Message Input
             Padding(
               padding: const EdgeInsets.all(12),
-
               child: Row(
                 children: [
                   // Text Field
                   Expanded(
                     child: TextField(
+                      style: AppTextStyles.body,
                       decoration: InputDecoration(
                         hintText: 'Type a message...',
-
-                        hintStyle: const TextStyle(
-                          color: AppColorsCore.textGrey,
-                        ),
-
+                        hintStyle: AppTextStyles.description,
                         filled: true,
                         fillColor: AppColorsCore.field,
-
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: 16,
                           vertical: 12,
                         ),
-
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(24),
                           borderSide: BorderSide.none,
@@ -128,26 +115,19 @@ class ChatView extends StatelessWidget {
   Widget _message(String text, bool isMe) {
     return Align(
       alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
-
       child: Container(
         constraints: const BoxConstraints(
           maxWidth: 260,
         ),
-
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.all(12),
-
         decoration: BoxDecoration(
           color: isMe ? AppColorsCore.button : AppColorsCore.field,
-
           borderRadius: BorderRadius.circular(16),
         ),
-
         child: Text(
           text,
-          style: const TextStyle(
-            color: AppColorsCore.textDark,
-          ),
+          style: AppTextStyles.body,
         ),
       ),
     );
