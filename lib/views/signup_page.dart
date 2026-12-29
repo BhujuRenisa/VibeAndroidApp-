@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:vibe/core/app_colors_core.dart';
 import 'package:vibe/views/login_view_page.dart';
-import 'package:vibe/widgets/logo_widget.dart';
 import 'package:vibe/widgets/textfield_widget.dart';
 
 class SignupPage extends StatefulWidget {
@@ -15,6 +14,7 @@ class _SignupPageState extends State<SignupPage> {
   final _formKey = GlobalKey<FormState>();
 
   final nameController = TextEditingController();
+  final ageController = TextEditingController();
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
@@ -35,6 +35,7 @@ class _SignupPageState extends State<SignupPage> {
   @override
   void dispose() {
     nameController.dispose();
+    ageController.dispose();
     emailController.dispose();
     passwordController.dispose();
     confirmPasswordController.dispose();
@@ -45,7 +46,6 @@ class _SignupPageState extends State<SignupPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColorsCore.background,
-
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(25),
@@ -55,13 +55,18 @@ class _SignupPageState extends State<SignupPage> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  //Logo
-                  const LogoWidget(
-                    iconSize: 280,
+                  // Logo
+                  const SizedBox(height: 16), // space above logo
+
+                  Image.asset(
+                    'assets/images/vibe_app.png',
+                    width: 220,
+                    height: 160,
+                    fit: BoxFit.cover,
                   ),
 
                   const Text(
-                    'Create an Acount',
+                    'Create an Account',
                     style: TextStyle(
                       fontSize: 25,
                       fontWeight: FontWeight.bold,
@@ -71,14 +76,14 @@ class _SignupPageState extends State<SignupPage> {
 
                   const SizedBox(height: 30),
 
-                  //full name
+                  // Full Name
                   TextfieldWidget(
                     hintText: 'Full Name',
                     prefixIcon: Icons.person_outline,
                     controller: nameController,
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return 'pls enter your full name';
+                        return 'Please enter your full name';
                       }
 
                       return null;
@@ -87,7 +92,30 @@ class _SignupPageState extends State<SignupPage> {
 
                   _gap,
 
-                  //Email
+                  // Age
+                  TextfieldWidget(
+                    hintText: 'Age',
+                    prefixIcon: Icons.calendar_today_outlined,
+                    keyboardType: TextInputType.number,
+                    controller: ageController,
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return 'Please enter your age';
+                      }
+
+                      final age = int.tryParse(value.trim());
+
+                      if (age == null || age < 18 || age > 100) {
+                        return 'Please enter a valid age (18–100)';
+                      }
+
+                      return null;
+                    },
+                  ),
+
+                  _gap,
+
+                  // Email
                   TextfieldWidget(
                     hintText: 'Email Address',
                     prefixIcon: Icons.email_outlined,
@@ -98,7 +126,7 @@ class _SignupPageState extends State<SignupPage> {
 
                   _gap,
 
-                  //password
+                  // Password
                   TextfieldWidget(
                     hintText: 'Password',
                     prefixIcon: Icons.lock_outline,
@@ -119,7 +147,7 @@ class _SignupPageState extends State<SignupPage> {
 
                   _gap,
 
-                  //Confirm passwor d
+                  // Confirm Password
                   TextfieldWidget(
                     hintText: 'Confirm Password',
                     prefixIcon: Icons.lock_outline,
@@ -144,14 +172,12 @@ class _SignupPageState extends State<SignupPage> {
                   SizedBox(
                     width: double.infinity,
                     height: 50,
-
                     child: ElevatedButton(
                       onPressed: register,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColorsCore.button,
                         foregroundColor: AppColorsCore.textDark,
                         elevation: 0,
-
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(15),
                         ),
@@ -162,11 +188,11 @@ class _SignupPageState extends State<SignupPage> {
 
                   const SizedBox(height: 20),
 
+                  // Login Navigation
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       const Text('Already have an account?'),
-
                       TextButton(
                         onPressed: () {
                           Navigator.pop(context);
@@ -190,7 +216,7 @@ class _SignupPageState extends State<SignupPage> {
   }
 }
 
-//email validation
+// Email Validation
 String? validateSignupEmail(String? value) {
   if (value == null || value.trim().isEmpty) {
     return 'Please enter your email';
